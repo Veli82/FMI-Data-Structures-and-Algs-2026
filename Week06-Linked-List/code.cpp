@@ -12,10 +12,9 @@ struct node {
 
 int countOf(const node* head, int val)
 {
-    if (!head) return 0;
     const node* curr = head;
     int counter = 0;
-    while (curr->next)
+    while (curr)
     {
         if (curr->value == val)
         {
