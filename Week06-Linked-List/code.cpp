@@ -68,11 +68,11 @@ node* popFront(node* head)
 
 node* removeAll(node* list, int value)
 {
-    if (!list) return list;
-    while (list->value == value)
+    while (list && list->value == value)
     {
         list = popFront(list);
     }
+    if (!list) return list;
     node* curr = list;
     while (curr->next)
     {

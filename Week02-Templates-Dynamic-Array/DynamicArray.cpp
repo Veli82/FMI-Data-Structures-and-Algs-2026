@@ -65,7 +65,7 @@ public:
 
 		void insert(const T& elem, size_t index)
 	{
-		if (index >= cap) return;
+		if (index >= size) return;
 		if (size == cap) resize();
 		for (size_t i = size; i > index; i--)
 		{
@@ -80,12 +80,12 @@ public:
 		return data[index];
 	}
 
-	const T& operator[](int index) const
+	const T& operator[](size_t index) const
 	{
 		return data[index];
 	}
 
-	const T& at(int index) const 
+	const T& at(size_t index) const 
 	{
 		if (index >= size) throw std::runtime_error("bad index");
 		return data[index];

@@ -60,6 +60,7 @@ void toList(const std::string& str, Node*& head, Node*& tail)
 
 Node* edit(Node*& head, Node*& tail)
 {
+    if (!head) return head;
     std::string cmd;
     std::string imput;
     Node* sentinel = new Node(0, nullptr, head);    
@@ -99,7 +100,7 @@ Node* edit(Node*& head, Node*& tail)
             }
         }
 
-    } while (cmd == "done");
+    } while (cmd != "done");
     
     head = sentinel->next;
     head->prev = nullptr;
