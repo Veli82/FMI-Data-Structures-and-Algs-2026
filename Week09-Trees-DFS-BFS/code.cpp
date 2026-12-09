@@ -7,30 +7,6 @@ struct node
     std::vector<node*> children;
 };
 
-void dfs(node* elem)    //preorder
-{
-    if (!elem) return;
-    std::cout << elem->data << ' '; //process
-    for (node* el : elem->children)
-        dfs(el);
-}
-
-void bfs(node* root)
-{
-    if (!root) return;
-    std::queue<node*> q;
-    q.push(root);
-
-    while (!q.empty())
-    {
-        node* elem = q.front();
-        q.pop();
-        std::cout << elem->data << ' '; //process
-        for (node* el : elem->children)
-            q.push(el);
-    }
-    
-}
 
 // example tree in main
 //              1
@@ -38,6 +14,46 @@ void bfs(node* root)
 //        2     3    4
 //      / \   / | \   \
 //     5  6  7  8  9   10
+
+
+void dfs(node* elem)
+{
+    if (!elem) return;
+    
+    //std::cout << elem->data << ' '; //preorder
+    for (node* el : elem->children)
+        dfs(el);
+    std::cout << elem->data << ' '; //postorder
+    
+}
+
+void bfs(node* root)
+{
+    if (!root) return;
+
+    std::queue<node*> q;
+    q.push(root);
+
+    while (!q.empty())
+    {
+        node* elem = q.front();
+        q.pop();
+        std::cout << elem->data << ' ';
+        for (node* el : elem->children)
+            q.push(el);
+    }
+    
+}
+
+void free(node* elem)
+{
+    if (!elem) return;
+    
+    for (node* el : elem->children)
+    free(el);
+    delete elem;
+    
+}
 
 
 int main()
@@ -58,7 +74,7 @@ int main()
     }};
 
 
-    //dfs(root);
-    bfs(root);
+    dfs(root);
+    //bfs(root);
 
 }
