@@ -45,6 +45,35 @@ void bfs(node* root)
     
 }
 
+//divides diff levels
+void bfs1(node* root)
+{
+    if (!root) return;
+
+    std::queue<node*> q;
+    q.push(root);
+    q.push(nullptr);  //nullptr means end of level
+
+    while (!q.empty())
+    {
+        node* elem = q.front();
+        q.pop();
+
+        if (!elem)    //end of curr level
+        {
+            std::cout << '\n';
+            if (q.empty())  break;    //no more levels
+            q.push(nullptr);          //end for the next level
+        }
+        else
+        {
+            std::cout << elem->data << ' ';
+            for (node* el : elem->children)
+                q.push(el);
+        }
+    }
+}
+
 void free(node* elem)
 {
     if (!elem) return;
